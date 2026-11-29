@@ -29,6 +29,7 @@ body {
 .jspsych-display-element { font-size: 17px; }
 .jspsych-content-wrapper { padding: 16px; box-sizing: border-box; }
 .jspsych-content { max-width: 640px; width: 100%; text-align: left; }
+.closed-page { max-width: 640px; margin: 12vh auto 0; padding: 0 16px; }
 
 #jspsych-progressbar-container {
   background: var(--card);

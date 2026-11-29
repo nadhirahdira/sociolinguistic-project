@@ -20,7 +20,12 @@ window.CONFIG = {
   PICTURE:   { max_seconds: 90,  min_seconds: 60 },
   MIC_TEST_SECONDS: 5,
 
+  // After this moment, anyone who opens the site sees a "closed" page instead
+  // (people already in a session can finish). ?mode=test still works.
+  // "" = always open. 23:59 Korea time = 21:59 WIB.
+  CLOSES_AT: "2026-11-29T23:59:00+09:00",
+
   // Bump this whenever prompts/pictures/questions change, so sessions
   // recorded with different materials can be told apart.
-  STUDY_VERSION: "0.14-reminder-text",
+  STUDY_VERSION: "0.15-closing-time",
 };

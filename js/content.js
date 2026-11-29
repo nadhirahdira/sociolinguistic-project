@@ -12,6 +12,12 @@ window.CONTENT = {
   progressLabel: "Progress",
   nextButton: "Selanjutnya",
 
+  // Shown instead of the study after CONFIG.CLOSES_AT.
+  closed: `
+    <h1>Pengumpulan data sudah ditutup</h1>
+    <p>Terima kasih atas minatmu! Studi ini sudah tidak menerima rekaman baru.</p>
+    <p>Jika ada pertanyaan, silakan hubungi: {CONTACT}</p>`,
+
   // ---------------------------------------------------------------
   welcome: `
     <h1>Studi Sosiolinguistik tentang Bahasa Belitong</h1>

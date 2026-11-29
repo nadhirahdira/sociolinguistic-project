@@ -14,6 +14,13 @@
   // Test runs (?mode=test) may finish a recording at any time.
   const minSeconds = (s) => (mode === "test" ? 0 : s);
 
+  // ---------- closed after CONFIG.CLOSES_AT (checked when the page opens) ----------
+  if (CONFIG.CLOSES_AT && mode !== "test" && Date.now() >= Date.parse(CONFIG.CLOSES_AT)) {
+    document.body.innerHTML = `<div class="closed-page"><div class="panel">${
+      CONTENT.closed.replace("{CONTACT}", CONTENT.researcherContact)}</div></div>`;
+    return;
+  }
+
   // ---------- device info ----------
   const ua = navigator.userAgent;
   const isIPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);

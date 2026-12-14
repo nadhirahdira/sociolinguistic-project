@@ -20,12 +20,17 @@ window.CONFIG = {
   PICTURE:   { max_seconds: 90,  min_seconds: 60 },
   MIC_TEST_SECONDS: 5,
 
-  // After this moment, anyone who opens the site sees a "closed" page instead
-  // (people already in a session can finish). ?mode=test still works.
-  // "" = always open. 23:59 Korea time = 21:59 WIB.
+  // Data collection closed at this moment (23:59 Korea time = 21:59 WIB).
+  // Pages opened after it run as a DEMO: a banner says collection is closed,
+  // nothing is uploaded, no minimum times, questions can be skipped.
+  // "" = collect data again.
   CLOSES_AT: "2026-11-29T23:59:00+09:00",
 
   // Bump this whenever prompts/pictures/questions change, so sessions
   // recorded with different materials can be told apart.
-  STUDY_VERSION: "0.15-closing-time",
+  STUDY_VERSION: "0.16-closed-demo",
 };
+
+// Closed → demo: switch uploads off before anything else loads.
+CONFIG.CLOSED = !!CONFIG.CLOSES_AT && Date.now() >= Date.parse(CONFIG.CLOSES_AT);
+if (CONFIG.CLOSED) { CONFIG.SUPABASE_URL = ""; CONFIG.SUPABASE_KEY = ""; }

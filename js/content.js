@@ -12,11 +12,12 @@ window.CONTENT = {
   progressLabel: "Progress",
   nextButton: "Selanjutnya",
 
-  // Shown instead of the study after CONFIG.CLOSES_AT.
-  closed: `
-    <h1>Pengumpulan data sudah ditutup</h1>
-    <p>Terima kasih atas minatmu! Studi ini sudah tidak menerima rekaman baru.</p>
-    <p>Jika ada pertanyaan, silakan hubungi: {CONTACT}</p>`,
+  // Banner on every page after CONFIG.CLOSES_AT (the site then runs as a demo).
+  closedBanner: `
+    <b>Pengumpulan data sudah ditutup</b> (29 November 2026). Situs ini sekarang hanya
+    untuk demonstrasi: rekaman dan jawaban tidak disimpan.<br>
+    <b>Data collection is closed</b> (29 November 2026). This site is now a demo only:
+    recordings and answers are not saved.`,
 
   // ---------------------------------------------------------------
   welcome: `
@@ -260,6 +261,7 @@ window.CONTENT = {
     retry: "Kirim ulang",
     backupNote: "Jika tetap gagal, unduh file di bawah ini dan kirimkan ke 081927264717 (Nadhirah) atau ke nadhirah@kaist.ac.kr",
     demo: "MODE DEMO: Supabase belum diatur, jadi tidak ada yang dikirim. File bisa diunduh di bawah.",
+    closedDemo: "Ini versi demo, jadi tidak ada yang dikirim. Rekamanmu bisa diunduh di bawah.<br>This is a demo, so nothing was sent. Your recordings can be downloaded below.",
     // GoPay compensation (optional for the participant)
     payout: {
       title: "Kompensasi Rp30.000 (GoPay)",

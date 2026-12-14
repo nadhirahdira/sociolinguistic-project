@@ -350,7 +350,7 @@ class FinishPlugin {
         <div id="fp-status"></div>
         <div id="fp-downloads"></div>
       </div>
-      <div class="panel">
+      <div class="panel"${CONFIG.CLOSED ? " hidden" : ""}>
         <h2>${P.title}</h2>
         <p>${P.text}</p>
         <form id="fp-payout" novalidate>
@@ -396,7 +396,7 @@ class FinishPlugin {
       const failed = items.some((i) => i.status === "failed");
       const done = items.filter((i) => i.status === "done").length;
       let status;
-      if (!Uploader.enabled) status = `<p class="warn">${T.demo}</p>`;
+      if (!Uploader.enabled) status = `<p class="warn">${CONFIG.CLOSED ? T.closedDemo : T.demo}</p>`;
       else if (busy) status = `<p class="status">${T.uploading} (${done}/${items.length})</p>`;
       else if (failed) status = `<p class="error">${T.failed}</p><button class="jspsych-btn primary" id="fp-retry">${T.retry}</button>`;
       else status = `<p class="success">${T.done}</p>`;

@@ -11,15 +11,9 @@
   const rnd = crypto.getRandomValues(new Uint32Array(6));
   const CODE = (mode === "test" ? "T" : "P") + Array.from(rnd, (n) => ALPHABET[n % ALPHABET.length]).join("");
   const startedAt = new Date().toISOString();
-  // Test runs (?mode=test) may finish a recording at any time.
-  const minSeconds = (s) => (mode === "test" ? 0 : s);
-
-  // ---------- closed after CONFIG.CLOSES_AT (checked when the page opens) ----------
-  if (CONFIG.CLOSES_AT && mode !== "test" && Date.now() >= Date.parse(CONFIG.CLOSES_AT)) {
-    document.body.innerHTML = `<div class="closed-page"><div class="panel">${
-      CONTENT.closed.replace("{CONTACT}", CONTENT.researcherContact)}</div></div>`;
-    return;
-  }
+  // Test runs (?mode=test) and the closed demo: no minimum times, questions skippable.
+  const relaxed = mode === "test" || CONFIG.CLOSED;
+  const minSeconds = (s) => (relaxed ? 0 : s);
 
   // ---------- device info ----------
   const ua = navigator.userAgent;
@@ -183,7 +177,7 @@
 
   function renderQuestion(q) {
     // Test runs (?mode=test) can skip questions; the * still shows which are required.
-    const req = q.required && mode !== "test" ? "required" : "";
+    const req = q.required && !relaxed ? "required" : "";
     const id = (v) => `${q.name}__${v}`;
     let field = "";
     if (q.type === "radio" || q.type === "likert") {
@@ -257,4 +251,12 @@
   }
 
   jsPsych.run(timeline);
+
+  // Closed: banner on every page, above the progress bar.
+  if (CONFIG.CLOSED) {
+    const banner = document.createElement("div");
+    banner.className = "closed-banner";
+    banner.innerHTML = CONTENT.closedBanner;
+    document.body.prepend(banner);
+  }
 })();
